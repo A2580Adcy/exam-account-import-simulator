@@ -1,0 +1,32 @@
+test_12_authorize_80_sets_readback_count_and_names (test_platform_sim.TestAuthorizationWorkflow.test_12_authorize_80_sets_readback_count_and_names) ... ok
+test_13_over_80_rejected_atomically (test_platform_sim.TestAuthorizationWorkflow.test_13_over_80_rejected_atomically) ... ok
+test_14_duplicate_ids_deduped (test_platform_sim.TestAuthorizationWorkflow.test_14_duplicate_ids_deduped) ... ok
+test_15_unknown_set_id_no_partial_write (test_platform_sim.TestAuthorizationWorkflow.test_15_unknown_set_id_no_partial_write) ... ok
+test_16_permission_inheritance_reduces_repetitive_grants (test_platform_sim.TestAuthorizationWorkflow.test_16_permission_inheritance_reduces_repetitive_grants)
+给滇东分组一次授 30 套，曲靖和个旧两个下级学校自动可见，校外的新平不受影响。 ... ok
+test_17_inherited_and_direct_union_revoke_safe (test_platform_sim.TestAuthorizationWorkflow.test_17_inherited_and_direct_union_revoke_safe)
+继承与直接授权重叠时自动去重；取消分组继承后，学校自身直接授权一套不丢。 ... ok
+test_18_inherited_sets_count_toward_80_cap (test_platform_sim.TestAuthorizationWorkflow.test_18_inherited_sets_count_toward_80_cap)
+分组已继承 75 套时，学校再加 10 套直接授权会到 85 套，必须拒绝且不影响原有直接授权。 ... ok
+test_01_batch_api_reproduces_realname_defect (test_platform_sim.TestImportWorkflow.test_01_batch_api_reproduces_realname_defect)
+复现根因：批量接口返回 3 人创建成功，但 realName 全为空——只看返回码必然误判。 ... ok
+test_02_workflow_355_users_repair_and_verify (test_platform_sim.TestImportWorkflow.test_02_workflow_355_users_repair_and_verify)
+还原 355 人单批次：发现 355 人姓名缺失 → 逐人补写并回读 → 最终失败 0、已存在 0。 ... ok
+test_03_normal_api_skips_unnecessary_repair (test_platform_sim.TestImportWorkflow.test_03_normal_api_skips_unnecessary_repair)
+接口正常（不漏写姓名）时，回读一次通过，不多发补写请求。 ... ok
+test_04_rerun_idempotent_and_no_overwrite (test_platform_sim.TestImportWorkflow.test_04_rerun_idempotent_and_no_overwrite)
+重复导入同一批数据：第二次全部“已存在”，不重复建号，也不覆盖已修正的姓名。 ... ok
+test_05_whitespace_trimmed (test_platform_sim.TestImportWorkflow.test_05_whitespace_trimmed) ... ok
+test_06_in_batch_duplicate_kept_once (test_platform_sim.TestImportWorkflow.test_06_in_batch_duplicate_kept_once) ... ok
+test_07_client_invalid_rows_isolated (test_platform_sim.TestImportWorkflow.test_07_client_invalid_rows_isolated) ... ok
+test_08_server_password_rejection_not_hidden (test_platform_sim.TestImportWorkflow.test_08_server_password_rejection_not_hidden)
+弱密码在客户端非空校验通过，但服务端拒绝（<6位）——台账必须如实记失败，all_passed=False。 ... ok
+test_09_ledger_reconciliation_identity (test_platform_sim.TestImportWorkflow.test_09_ledger_reconciliation_identity)
+混合脏数据下，输入总数与清洗/跳过、有效数与新建/已存在/失败的恒等式成立。 ... ok
+test_10_get_user_returns_copy (test_platform_sim.TestImportWorkflow.test_10_get_user_returns_copy) ... ok
+test_11_export_ledger_csv_utf8_bom (test_platform_sim.TestImportWorkflow.test_11_export_ledger_csv_utf8_bom) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.007s
+
+OK
